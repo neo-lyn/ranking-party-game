@@ -51,6 +51,8 @@ export const en: Messages = {
     "A party game for friends in the same room: everyone votes on their phone, then you guess the ranking together on one shared TV.",
   heroNote: "No app to install — one link, 2 to 40 players.",
   tryDemo: "Feature preview",
+  watchIntroVideo: "Watch intro video",
+  introVideo: "Introduction video",
   howToPlay: "How to play",
   createParty: "Start a party",
   joinWithCode: "Join with a code",

@@ -2,6 +2,10 @@
 
 # Ranking Party (순위 정해주는 파티, 순정파)
 
+<img src="docs/screenshots/en/promo-en.webp" alt="Ranking Party 15-second preview" width="100%">
+
+[High-quality video (MP4)](docs/screenshots/en/promo-en.mp4?raw=true)
+
 A party game in which participants cast secret votes and guess the resulting rankings.
 Participants use their phones to play while following the game on a shared TV. No account or app installation is required.
 

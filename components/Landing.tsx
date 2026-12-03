@@ -5,6 +5,7 @@ import { content } from "@/lib/i18n/content";
 import { roomPath } from "@/lib/room-path";
 import type { SavedParty } from "@/lib/saved-parties";
 import { useI18n } from "./i18n";
+import { IntroVideo } from "./IntroVideo";
 import { Avatar } from "./ui";
 
 // 세 줄 제목. 줄마다 첫 글자를 타일에 올림 (한국어는 이어 읽으면 '순정파')
@@ -105,6 +106,7 @@ export function Landing({
               {t("joinWithCode")}
             </button>
           </div>
+          <IntroVideo />
           <p className="hero-note">
             {t("heroNote")} <a href="/demo">{t("tryDemo")}</a>
           </p>

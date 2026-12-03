@@ -53,6 +53,8 @@ export const ko = {
     "한자리에 모인 친구들이 TV를 보며 각자의 스마트폰으로 투표하고 순위를 맞히는 파티 게임입니다.",
   heroNote: "앱 설치 없이 링크 하나로 2~40명이 참여할 수 있습니다.",
   tryDemo: "기능 미리보기",
+  watchIntroVideo: "소개 영상 보기",
+  introVideo: "소개 영상",
   howToPlay: "게임 방법",
   createParty: "파티 만들기",
   joinWithCode: "초대 코드로 참여",
