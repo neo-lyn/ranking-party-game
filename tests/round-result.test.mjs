@@ -34,6 +34,6 @@ test("본인 퀴즈 정답 공개 때 대상자에게만 이번 퀴즈를 쉬었
         createElement(RoundResult, { round: { ...round, sittingOut }, isPlayer: true }),
       ),
     );
-  assert.match(render(true), /이번 퀴즈는 내 선택이라 쉬어요/);
-  assert.match(render(false), /이번 퀴즈에는 예상을 내지 않았어요/);
+  assert.match(render(true), /이번 퀴즈는 내 선택에 관한 문제이므로 쉽니다/);
+  assert.match(render(false), /이번 퀴즈에는 예상을 제출하지 않았습니다/);
 });

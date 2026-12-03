@@ -197,8 +197,13 @@ function SuggestedQuestions({
             key={suggestion.title}
             onClick={() => onAdd([toQuestion(suggestion)])}
           >
-            <Plus size={14} />
-            {suggestion.title}
+            <Plus size={14} aria-hidden="true" />
+            <span>
+              {suggestion.title}
+              {suggestion.type === "choice" && (
+                <small className="preset-options">{suggestion.options.join(" · ")}</small>
+              )}
+            </span>
           </button>
         ))}
       </div>

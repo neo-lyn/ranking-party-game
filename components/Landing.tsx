@@ -106,7 +106,7 @@ export function Landing({
             </button>
           </div>
           <p className="hero-note">
-            {t("heroNote")} <a href="/demo">{t("tryAlone")}</a>
+            {t("heroNote")} <a href="/demo">{t("tryDemo")}</a>
           </p>
           {recent.length > 0 && (
             <div className="resume">

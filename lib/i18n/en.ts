@@ -50,8 +50,7 @@ export const en: Messages = {
   heroDescription:
     "A party game for friends in the same room: everyone votes on their phone, then you guess the ranking together on one shared TV.",
   heroNote: "No app to install — one link, 2 to 40 players.",
-  tryAlone: "Try it on your own",
-  tryDemo: "Demo",
+  tryDemo: "Feature preview",
   howToPlay: "How to play",
   createParty: "Start a party",
   joinWithCode: "Join with a code",
@@ -382,11 +381,11 @@ export const en: Messages = {
   tvResultsOnPhones: "Everyone can revisit each question's results and reasons on their phone.",
 
   // 체험
-  demoTitle: "Play a round on your own",
+  demoTitle: "Game feature preview",
   demoIntro:
-    "Play with a group of made-up friends. Switch screens to see what the host, a player and the TV each see. Nothing here is saved.",
-  createRealParty: "Start a real party",
-  demoControls: "Demo controls",
+    "Explore a sample party by switching between the host, player, and TV views or jumping to a game stage. Changes made in the preview are not saved.",
+  createRealParty: "Create a party",
+  demoControls: "Preview controls",
   demoScreen: "Screen",
   demoHostPhone: "Host's phone",
   demoPlayerPhone: "Player's phone",
@@ -401,7 +400,7 @@ export const en: Messages = {
   demoEveryoneVotes: "Everyone votes",
   demoEveryoneGuesses: "Everyone guesses",
   demoRestart: "Start over",
-  demoUnavailable: "This isn't available in the demo. Try it in a real party.",
+  demoUnavailable: "This feature is available after you create a party.",
 
   // 방 비밀번호·TV 키
   roomPassword: "Room password",

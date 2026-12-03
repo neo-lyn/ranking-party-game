@@ -123,11 +123,35 @@ ${row}`),
     }
   });
 
-  test("추천 질문과 체험 질문은 참가자·객관식만 쓴다", () => {
+  test("새 참가자 질문이 추천 목록 앞에 나오고 모든 질문의 답변 유형과 보기가 유효하다", () => {
+    const firstQuestions = [
+      "AI에게 뇌 외주를 가장 많이 할 것 같은 사람은?",
+      "갑자기 연예인이 된다면 가장 빨리 논란에 휘말릴 사람은?",
+      "말년에 가장 부자가 되어 있을 사람은?",
+      "친구가 힘들 때 제일 먼저 달려와 줄 것 같은 사람은?",
+      "제일 장수할 것 같은 사람은?",
+      "아이돌 서바이벌에 나가면 데뷔조가 되었을 것 같은 사람은?",
+      "분위기 메이커이자 없으면 허전할 사람은?",
+      "상견례 프리패스상일 것 같은 사람은?",
+      "연애 프로그램에 나가면 제일 화제의 인물이 될 것 같은 사람은?",
+    ];
+    assert.deepEqual(
+      content.ko.suggestedQuestions.slice(0, firstQuestions.length),
+      firstQuestions.map((title) => ({ title, type: "people", options: [] })),
+    );
     for (const locale of ["ko", "en"]) {
       const { suggestedQuestions, demo } = content[locale];
+      assert.equal(
+        new Set(suggestedQuestions.map(({ title }) => title)).size,
+        suggestedQuestions.length,
+      );
       for (const question of [...suggestedQuestions, ...demo.questions]) {
-        assert.ok(["people", "choice"].includes(question.type), question.title);
+        const parsed = parseQuestion({ ...question, quizMode: "later" });
+        assert.equal(parsed.type, question.type);
+        assert.deepEqual(parsed.options, question.options, question.title);
+      }
+      for (const question of suggestedQuestions.filter(({ type }) => type === "choice")) {
+        assert.match(question.title, locale === "ko" ? /^다음 중 / : /^Which /);
       }
     }
   });
@@ -592,20 +616,14 @@ describe("번역", () => {
     assert.equal(translate("en", "placeLabel", { place: 11 }), "11th");
     assert.equal(
       translate("ko", "quizVoterPeople", { person: "민준" }),
-      "민준이 투표에서 고른 사람은 누구인가요?",
+      "민준이 투표에서 고른 사람은 누구입니까?",
     );
     assert.equal(
       translate("ko", "quizVoterPeople", { person: "지우" }),
-      "지우가 투표에서 고른 사람은 누구인가요?",
+      "지우가 투표에서 고른 사람은 누구입니까?",
     );
-    assert.equal(
-      translate("ko", "guessedWrong", { guess: "1등" }),
-      "아쉬워요. 내 예상은 1등이었어요.",
-    );
-    assert.equal(
-      translate("ko", "guessedWrong", { guess: "지우" }),
-      "아쉬워요. 내 예상은 지우였어요.",
-    );
+    assert.equal(translate("ko", "guessedWrong", { guess: "1등" }), "내 예상은 1등이었습니다.");
+    assert.equal(translate("ko", "guessedWrong", { guess: "지우" }), "내 예상은 지우였습니다.");
   });
 
   test("모르는 오류 키가 와도 멈추지 않는다", () => {

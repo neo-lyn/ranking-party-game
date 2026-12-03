@@ -29,7 +29,7 @@ Participants use their phones to play while following the game on a shared TV. N
 
 The interface supports Korean and English. Use the language selector in the top right to switch languages.
 
-The `/demo` route runs the game locally with simulated participants, without a server connection. A specific screen and stage can be opened directly, for example at `/demo?view=tv&stage=reveal`.
+The `/demo` route lets you preview the host, player, and TV screens at different stages of a sample party. Open a specific screen and stage directly with a URL like `/demo?view=tv&stage=reveal`.
 
 ## Gameplay
 
@@ -51,7 +51,7 @@ Final scores and per-question results are available for seven days after the par
 | Host        | Browser used to create the party  | Manage questions, close voting, select quizzes, reveal results, manage the room and participants; optionally vote |
 | Participant | `/?room=CODE`                     | Vote, submit guesses, view results, change nickname, propose or vote for a new host                               |
 | TV          | `/?room=CODE&screen=tv&key=TVKEY` | Display the invitation QR code, questions, submission status and results without showing private answers          |
-| Demo        | `/demo`                           | Play locally with simulated participants                                                                          |
+| Preview     | `/demo`                           | Preview a sample party's screens and game stages                                                                  |
 
 ### Party management
 

@@ -150,7 +150,7 @@ for (const wake of ["타이머", "탭 복귀"]) {
     const stage = document.querySelector(".tv-stage").textContent;
     assert.doesNotMatch(stage, /만료친구|테스트 파티/);
     assert.ok(!stage.includes(party.code));
-    assert.match(stage, /파티를 찾을 수 없어요/);
+    assert.match(stage, /파티를 찾을 수 없습니다/);
     assert.equal(requests, 1);
   });
 }
@@ -172,7 +172,7 @@ test("진행 중인 방의 TV도 오프라인인 채로 보관 기한이 지나�
   now = deadline;
   await act(() => document.dispatchEvent(new window.Event("visibilitychange")));
   const stage = document.querySelector(".tv-stage").textContent;
-  assert.match(stage, /파티를 찾을 수 없어요/);
+  assert.match(stage, /파티를 찾을 수 없습니다/);
   assert.doesNotMatch(stage, /진행중친구|테스트 파티/);
   assert.ok(!stage.includes(party.code));
 });
@@ -201,7 +201,7 @@ test("끝난 방의 결과를 보던 참가자 화면도 보관 기한이 지나
   now = deadline;
   await act(() => document.dispatchEvent(new window.Event("visibilitychange")));
   const page = document.querySelector("#root").textContent;
-  assert.match(page, /파티를 찾을 수 없어요/);
+  assert.match(page, /파티를 찾을 수 없습니다/);
   assert.doesNotMatch(page, /결과친구/);
   assert.ok(!Object.hasOwn(JSON.parse(localStorage.getItem(storageKey)), party.code));
 });
@@ -228,7 +228,7 @@ test("진행 중인 TV는 연결이 끊겨도 화면을 유지하고, 방이 사
   await act(() => t.mock.timers.tick(2000));
   await waitFor(".tv-center");
   const stage = document.querySelector(".tv-stage").textContent;
-  assert.match(stage, /파티를 찾을 수 없어요/);
+  assert.match(stage, /파티를 찾을 수 없습니다/);
   assert.doesNotMatch(stage, /유지친구|테스트 파티/);
   assert.ok(!stage.includes(party.code));
   const requestsWhenGone = requests;
